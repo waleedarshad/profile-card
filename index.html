@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waleed Arshad • Developer profile</title>
+<script>
+const root=document.documentElement;
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+let choice=null;
+try { choice=localStorage.getItem('waleed-theme') } catch {}
+if(choice!=='dark' && choice!=='light') choice=null;
+function applyTheme(){
+ const dark=choice ? choice==='dark' : systemTheme.matches;
+ root.classList.toggle('dark',dark);
+ return dark;
+}
+applyTheme();
+</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--clear:transparent;--white:#fff;--focus:#132663;--ring:#fff;--badge:#234391;--bg:#eaf0fa;--card:#fff;--ink:#122142;--muted:#4c607e;--line:#e0e7f3;--tile:#edf3ff;--accent:#315add}
+:root.dark{color-scheme:dark;--badge:#d1dfff;--bg:#090f20;--card:#141f36;--ink:#f4f7ff;--muted:#b6c6e2;--line:#2a3956;--tile:#20335a;--accent:#94baff}
+:root{--mist:#729aff35;--lavender:#ab87ff30;--shadow:#0b255425;--edge:#142a510c;--buttonShadow:#10184025;--avatarTop:#5067df;--glint:#ffffff14;--avatarBottom:#233cc2;--avatarShadow:#142a511a;--skyTop:#5976ec;--skyMid:#c0bafa;--skyBase:#ffceb2;--halo:#ffdda8;--haloEdge:#ffc8ad;--sun:#fff5d9;--far:#9698e4;--mid:#6173d1;--near:#364eb2;--forest:#182f80;--birds:#303d88;}
+:root.dark{--skyTop:#101945;--skyMid:#354682;--skyBase:#967acb;--halo:#a6caff;--sun:#e3eeff;--far:#4b56a1;--mid:#303e85;--near:#202c66;--forest:#0e183e;--birds:#bdccff;--mist:#365ed638;--lavender:#663ba435;--shadow:#00000055}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 14px;background:radial-gradient(ellipse at 0 5%,var(--mist),var(--clear) 66%),radial-gradient(ellipse at 100% 95%,var(--lavender),var(--clear) 60%),var(--bg);font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+main{width:min(100%,560px);min-width:0;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 20px 52px -12px var(--shadow),0 3px 9px var(--edge)}
+header{position:relative}
+.landscape{display:block;width:100%;height:clamp(135px,32vw,174px)}
+header button{position:absolute;right:16px;top:16px;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card);cursor:pointer;box-shadow:0 3px 12px var(--buttonShadow)}
+button:focus-visible,nav a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 7px var(--ring)}
+svg.icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.sun,.dark .moon{display:none}
+.dark .sun{display:block}
+
+.avatar{position:relative;margin:-55px auto 12px;width:104px;height:104px;display:grid;place-items:center;border:6px solid var(--card);border-radius:50%;background:radial-gradient(circle at 25% 0%,var(--glint),var(--clear) 55%),linear-gradient(140deg,var(--avatarTop),var(--avatarBottom));color:var(--white);font:bold 33px Arial}
+h1{font-size:clamp(25px,6vw,34px);letter-spacing:-.045em;line-height:1.24;margin:0}
+section{text-align:center;padding:0 clamp(18px,6vw,36px) 24px}
+p{color:var(--muted);margin:5px 0 14px;font-size:clamp(14px,3vw,16px);font-weight:500}
+span{display:inline-block}
+h2{text-align:left;font:700 12px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);padding-top:24px;margin:0 0 10px}
+p.intro{max-width:430px;margin:0 auto 23px;font-size:14px;font-weight:400;line-height:1.65}
+ul{list-style:none;margin:16px 0 5px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+li{display:flex;align-items:center;text-align:left;gap:8px;padding:10px 14px;font-weight:600;font-size:14px;border-radius:16px;color:var(--badge);background:var(--tile);border:1px solid var(--line)}
+li .icon{flex:none;width:19px;height:19px;color:var(--accent)}
+.avatar{box-shadow:0 6px 18px var(--avatarShadow)}
+@media(max-width:500px){ul{display:grid}li{border-radius:12px}}
+@media(max-width:460px){span{display:block}b{display:none}}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:17px}
+#email{display:inline-block;user-select:all;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.actions button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid var(--line);background:var(--tile);color:var(--badge);border-radius:14px;font:600 15px system-ui;cursor:pointer}
+.actions .icon{width:19px;height:19px}
+#save{background:var(--accent);color:var(--card);border-color:var(--accent)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;background:var(--ink);color:var(--card);border-radius:14px;box-shadow:0 6px 20px var(--shadow);font-size:14px;pointer-events:none}
+main:has(footer:focus-within) + #toast{bottom:auto;top:max(16px,env(safe-area-inset-top))}
+#toast:not(:empty){padding:12px 18px}
+@media(max-width:370px){li{padding-inline:9px;font-size:13px}.actions{grid-template-columns:1fr}}
+nav{display:flex;justify-content:center;gap:20px;margin:10px 0 -12px}
+nav a{display:flex;align-items:center;gap:6px;padding:0 6px;min-height:44px;border-radius:8px;color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
+nav a::after{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(22% 13%,87% 13%,87% 78%,76% 78%,76% 32%,19% 89%,11% 81%,68% 24%,22% 24%)}
+nav a:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ body,main,button,.avatar,li,p,h2,footer,#email,nav a{
+  transition:background-color .28s,color .28s,border-color .28s,box-shadow .22s,transform .16s;
+ }
+ .landscape *{transition:fill .32s,stroke .32s,stop-color .32s}
+ nav a::after{transition:transform .16s}
+ nav a:is(:hover,:focus-visible)::after{transform:translate(2px,-2px)}
+ button:is(:hover,:focus-visible){transform:translateY(-2px)}
+ button:active{transform:scale(.98)}
+ .actions button:hover:not(:focus-visible){box-shadow:0 5px 14px var(--shadow)}
+}
+</style>
+</head>
+<body>
+
+<main aria-labelledby="name">
+<header>
+<svg class="landscape" aria-hidden="true" viewBox="0 0 540 174" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--skyTop)"/><stop offset=".53" stop-color="var(--skyMid)"/><stop offset=".84" stop-color="var(--skyBase)"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="var(--halo)"/><stop offset="1" stop-color="var(--haloEdge)" stop-opacity="0"/></radialGradient>
+<path id="pine" d="M0 0l-3 9h1l-3 7h2l-4 8H7l-4-8h2L2 9h1Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h540v174H0z"/>
+<circle fill="url(#glow)" cx="362" cy="91" r="110"/>
+<circle fill="var(--sun)" cx="362" cy="91" r="32"/>
+<path fill="var(--far)" d="M0 98L83 57l18 9 13-3 69 39 47-19 13 4 29-11 75 35 51-19 24 5 70-42 48 16v103H0Z"/>
+<path fill="var(--mid)" d="M0 52l43 21 19-2 60 33 46-14 78 28 44-11 60 16 62-16 45-31 16 4 67-29v123H0Z"/>
+<path fill="var(--near)" d="M0 84Q70 100 105 119T238 143L360 138Q424 119 470 98L540 82V174H0Z"/>
+<g fill="var(--forest)"><path d="M0 110Q65 115 135 150T361 163L540 104V174H0Z"/>
+<g id="trees"></g></g>
+<path d="M142 45q6-2 10 4 3-7 10-8m14-10q5 0 7 3 3-5 8-5m-4 28q4-1 7 2 2-5 7-5" fill="none" stroke="var(--birds)" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<button type="button" aria-label="Dark mode">
+<svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button>
+</header>
+<div class="avatar" aria-hidden="true">WA</div>
+<section aria-labelledby="name">
+<h1 id="name">Waleed Arshad</h1>
+<p id="role">AI Application Engineer <b>|</b> <span>Full Stack Developer</span></p>
+<p class="intro">I build full-stack AI applications that help people find answers in their documents and automate repetitive tasks.</p>
+<h2>Technical skills</h2>
+<ul>
+<li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Node.js / Python</li>
+<li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10.5 8-4 7m7-7 4 7M8 18h8"/></svg>LangChain / LangGraph (RAG)</li>
+<li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V3h-2M2 12v3m20-3v3M9 12v2m6-2v2"/></svg>AI Agents &amp; Automation</li>
+</ul>
+<footer>
+<div id="email">waleedarshad0078@gmail.com</div>
+<div class="actions">
+<button id="save" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save Contact</button>
+<button id="copy" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>Copy Email</button>
+</div>
+<nav aria-label="Social profiles">
+<a href="https://www.linkedin.com/in/waleed-arshad1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://github.com/waleedarshad" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+</footer>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+const trees=document.querySelector('#trees');
+for(let x=0;x<=540;x+=4){
+ const edge=Math.min(x,540-x);
+ if(edge>180)continue;
+ const height=(14+22*Math.sin(x*13)**2)*(1-edge/230);
+ const y=x<270?113+edge*.0022*edge:107+edge/3;
+ trees.insertAdjacentHTML('beforeend','<use href="#pine" transform="translate('+x+' '+(y-height)+') scale('+height/24+')"/>');
+}
+const toggle=document.querySelector('header button');
+function update(){
+ const dark=applyTheme();
+ toggle.setAttribute('aria-pressed',String(dark));
+ toggle.title=dark?'Switch to light mode':'Switch to dark mode';
+}
+toggle.addEventListener('click',()=>{
+ choice=root.classList.contains('dark')?'light':'dark';
+ update();
+ try { localStorage.setItem('waleed-theme',choice) }
+ catch { notify('Theme changed. Your browser couldn’t save it for next time.',4000) }
+});
+systemTheme.addEventListener('change',update);
+update();
+
+const email=document.getElementById('email');
+const toast=document.getElementById('toast');
+let timer;
+function notify(message,duration=2400){
+ clearTimeout(timer);
+ toast.textContent=message;
+ timer=setTimeout(()=>toast.textContent='',duration);
+}
+
+document.getElementById('save').onclick=()=>{
+ const name=document.getElementById('name').textContent.trim();
+ const [first,last]=name.split(' ');
+ const title=document.getElementById('role').textContent.trim();
+ const card=['BEGIN:VCARD','VERSION:3.0','FN:'+name,'N:'+last+';'+first+';;;',
+   'TITLE:'+title,'EMAIL;TYPE=INTERNET:'+email.textContent,
+   'TEL;TYPE=CELL:+12025550148','END:VCARD',''].join('\r\n');
+ const link=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([card],{type:'text/vcard;charset=utf-8'}));
+ link.href=url;
+ link.download=name.replaceAll(' ','-')+'.vcf';
+ document.body.append(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+
+document.getElementById('copy').onclick=async()=>{
+ try{
+  if(navigator.clipboard?.writeText){
+   await navigator.clipboard.writeText(email.textContent);
+  }else{
+   const selection=window.getSelection();
+   selection.selectAllChildren(email);
+   if(!document.execCommand('copy')) throw new Error('Copy unavailable');
+   selection.removeAllRanges();
+  }
+  notify('Email copied!');
+ }catch{
+  notify('Couldn’t copy automatically. Select the email address and copy it manually.',5500);
+ }
+};
+</script>
+</body>
+</html>
